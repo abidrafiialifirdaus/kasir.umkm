@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;font-family:'Plus Jakarta Sans',sans-serif;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: 'class', theme: { extend: { colors: { 'surface-container-low': '#f0f3ff', 'tertiary-container': '#00855b', 'on-tertiary-fixed': '#002113', 'on-tertiary-fixed-variant': '#005236', 'inverse-surface': '#263143', 'on-surface': '#111c2d', 'tertiary': '#006947', 'on-primary-fixed-variant': '#862300', 'secondary-fixed-dim': '#ffb95f', 'inverse-on-surface': '#ecf1ff', 'outline': '#8d7168', 'secondary': '#855300', 'on-secondary': '#ffffff', 'surface-container-lowest': '#ffffff', 'error-container': '#ffdad6', 'primary-fixed-dim': '#ffb59f', 'on-secondary-container': '#684000', 'surface-container': '#e7eeff', 'error': '#ba1a1a', 'surface-dim': '#cfdaf2', 'tertiary-fixed': '#6ffbbe', 'primary': '#ab2f00', 'surface-tint': '#af3101', 'on-background': '#111c2d', 'on-tertiary': '#ffffff', 'on-error-container': '#93000a', 'surface-container-high': '#dee8ff', 'inverse-primary': '#ffb59f', 'secondary-container': '#fea619', 'surface': '#f9f9ff', 'on-primary-fixed': '#3a0a00', 'surface-variant': '#d8e3fb', 'tertiary-fixed-dim': '#4edea3', 'secondary-fixed': '#ffddb8', 'on-primary': '#ffffff', 'background': '#f9f9ff', 'primary-fixed': '#ffdbd1', 'surface-bright': '#f9f9ff', 'outline-variant': '#e2bfb5', 'on-secondary-fixed-variant': '#653e00', 'on-surface-variant': '#59413a', 'primary-container': '#ce461a', 'surface-container-highest': '#d8e3fb', 'on-tertiary-container': '#f5fff6', 'on-primary-container': '#fffbff', 'on-secondary-fixed': '#2a1700', 'on-error': '#ffffff' }, borderRadius: { 'DEFAULT': '0.25rem', 'lg': '0.5rem', 'xl': '0.75rem', 'full': '9999px' }, spacing: { 'space-md': '1rem', 'gutter-desktop': '1.5rem', 'margin': '1rem', 'space-2xl': '3rem', 'space-xxs': '0.25rem', 'space-xs': '0.5rem', 'space-xl': '2rem', 'margin-tablet': '1.5rem', 'space-lg': '1.5rem', 'gutter-tablet': '1.25rem', 'margin-desktop': '2rem', 'gutter': '1rem', 'space-sm': '0.75rem' }, fontFamily: { 'headline-sm': ['Plus Jakarta Sans'], 'title-lg': ['Plus Jakarta Sans'], 'body-md': ['Plus Jakarta Sans'], 'num-keypad': ['Plus Jakarta Sans'], 'title-md': ['Plus Jakarta Sans'], 'headline-lg': ['Plus Jakarta Sans'], 'label-lg': ['Plus Jakarta Sans'], 'body-lg': ['Plus Jakarta Sans'], 'headline-md': ['Plus Jakarta Sans'], 'label-md': ['Plus Jakarta Sans'], 'num-display': ['Plus Jakarta Sans'], 'label-sm': ['Plus Jakarta Sans'], 'display-lg': ['Plus Jakarta Sans'], 'display-lg-mobile': ['Plus Jakarta Sans'], 'body-sm': ['Plus Jakarta Sans'] }, fontSize: { 'headline-sm': ['18px', { lineHeight: '24px', fontWeight: '600' }], 'title-lg': ['16px', { lineHeight: '22px', fontWeight: '700' }], 'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }], 'num-keypad': ['24px', { lineHeight: '32px', fontWeight: '700' }], 'title-md': ['14px', { lineHeight: '20px', fontWeight: '600' }], 'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.01em', fontWeight: '700' }], 'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '700' }], 'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }], 'headline-md': ['22px', { lineHeight: '28px', fontWeight: '700' }], 'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }], 'num-display': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '800' }], 'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.02em', fontWeight: '600' }], 'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '800' }], 'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.01em', fontWeight: '800' }], 'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-space-md flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs min-w-0"><button aria-label="Buka Menu Navigasi" class="w-11 h-11 -ml-2 rounded-xl flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors" id="btn-open-drawer"><span class="material-symbols-outlined text-[24px]">menu</span></button><img alt="Logo Cireng Primadona" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUy7CSo5Fz2pqYlRfvNIKhS6nbvQtMooEtQ_3W1c5HwWrUhOBpNnPMa8z8DhBw-bR6zO4fAzi7la6hhVLC1U-SRmasyhETyiRfbXfNBOQ5pKGaGrk5ya5X_WcZhKU15rdUgkZFHLUMr_msyUOvBOAPJGgj72wtbLIN49oLEh6JgBKHKkeiVCYdYokBhifwaua64-8q2lSiJBbu37pIvFBmR4WRcuWLxfEJAuTBGtJ0"/><div class="flex flex-col min-w-0"><span class="font-label-lg text-label-lg text-primary truncate leading-tight">Cireng Primadona</span><span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 truncate"><span class="w-1.5 h-1.5 rounded-full bg-tertiary shrink-0"></span>Cabang Utama</span></div></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="Notifikasi" class="relative w-11 h-11 rounded-xl flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary ring-2 ring-surface"></span></button><button aria-label="Profil Kasir" class="p-0.5 rounded-full hover:ring-2 ring-primary transition-all focus:outline-none" id="btn-profile"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE1NohZ4aFC9U_vTJ-kmECsFgRBZPJY1cValP3E3ST238rCQL_WYS6qulSDHlFYI2qEwKZPGtlzZgCD5fGMgIJrN2XAjbr6FVY4VHDaMELB38kEd_mOjRwA69rayL0YeBMELzMp_p1yZ9anN_ykiSY5gd40IwDg5k43mEJw_50e6IDK-P_1SlfckoyL1disp9Q0DzVS3HIA67DQCcaw2m8sWZDlofRoZHrorQO4n_R"/></button></div></div></header><main class="flex-1 w-full bg-surface pt-16 pb-20"><div class="flex flex-col w-full pb-24">
+<!-- Search & Barcode Header Toolbar -->
+<section class="px-space-md pt-space-xs pb-space-sm bg-surface">
+<div class="flex items-center gap-space-xs">
+<div class="relative flex-1 flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">search</span>
+<input class="w-full h-12 pl-10 pr-4 bg-surface-container-lowest text-on-surface rounded-xl font-body-md text-body-md shadow-sm focus:outline-none focus:bg-surface-container-low transition-all placeholder:text-on-surface-variant/60" id="pos-search-input" placeholder="Cari cireng, rasa, atau kode..." type="text"/>
+</div>
+<button aria-label="Scan Barcode" class="h-12 w-12 rounded-xl bg-surface-container-lowest text-primary shadow-sm flex items-center justify-center active:scale-95 transition-transform" id="btn-scan-barcode" title="Scan Barcode / QR Produk">
+<span class="material-symbols-outlined text-[24px]">qr_code_scanner</span>
+</button>
+<button aria-label="Lihat Keranjang Belanja" class="relative h-12 px-3.5 rounded-xl bg-primary-container text-on-primary-container shadow-sm flex items-center gap-1.5 active:scale-95 transition-transform" id="btn-open-cart-floating">
+<span class="material-symbols-outlined text-[22px]">shopping_bag</span>
+<span class="font-label-md text-label-md bg-secondary-container text-on-secondary-container px-1.5 py-0.5 rounded-full" id="floating-badge-count">3</span>
+</button>
+</div>
+<!-- Category Filter Chips -->
+<div class="flex items-center gap-space-xs overflow-x-auto no-scrollbar pt-space-sm pb-1 -mx-space-md px-space-md">
+<button class="cat-pill shrink-0 px-4 py-2 rounded-full font-label-md text-label-md bg-primary text-on-primary shadow-sm transition-all" data-category="all">
+        Semua
+      </button>
+<button class="cat-pill shrink-0 px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface shadow-sm hover:bg-surface-container transition-all" data-category="goreng">
+        Cireng Goreng
+      </button>
+<button class="cat-pill shrink-0 px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface shadow-sm hover:bg-surface-container transition-all" data-category="isi">
+        Aneka Isi
+      </button>
+<button class="cat-pill shrink-0 px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface shadow-sm hover:bg-surface-container transition-all" data-category="frozen">
+        Cireng Frozen
+      </button>
+<button class="cat-pill shrink-0 px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface shadow-sm hover:bg-surface-container transition-all" data-category="saus">
+        Saus &amp; Topping
+      </button>
+<button class="cat-pill shrink-0 px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-lowest text-on-surface shadow-sm hover:bg-surface-container transition-all" data-category="minuman">
+        Minuman
+      </button>
+</div>
+</section>
+<!-- Product Catalog Grid (2 columns touch-optimized) -->
+<section class="px-space-md pt-space-xs">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+        Daftar Menu Kasir
+      </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">6 Item Tersedia</span>
+</div>
+<div class="grid grid-cols-2 gap-3" id="pos-product-grid">
+<!-- Item 1: Original Crispy -->
+<div class="product-item flex flex-col bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden active:scale-[0.98] transition-all">
+<div class="relative w-full aspect-[4/3] bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Golden crisp freshly fried sundanese cireng snack garnished with aromatic chili flakes and fresh celery leaves, served warm on rustic plate, professional commercial food photography, warm lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvhPSGyDyChR3neZaCgGa6RMFd17Enax0pgmppR9k0St1fz_tw7PcKbNwkb3SHsdZGuPISDWHRByKPevSicsDACHuKd8bpEr2Vj1rfJFb7zfI5LhkMJCviiYqDPVy9LaGTBYQ0Xhn5qjLEpYJBnEJF_rLjuxE9VJZTpRoNWiGpDe7Uz1zoh9B_3kRQAtVLghYtToio6CCDNlXFW2gEMVJs8-pAQyYngeDTe1NxwjtA"/>
+<span class="absolute top-2 left-2 bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-md font-label-sm text-label-sm shadow-sm">
+            Goreng
+          </span>
+</div>
+<div class="p-3 flex flex-col flex-1 justify-between gap-2">
+<div>
+<h3 class="font-title-md text-title-md text-on-surface line-clamp-1">Cireng Original Crispy</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Gurih renyah tapioka asli</p>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-headline-sm text-headline-sm text-primary">Rp 15.000</span>
+<button aria-label="Tambah Cireng Original" class="w-9 h-9 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-sm active:bg-primary-container transition-colors" onclick="addQuickItem('Cireng Original Crispy', 15000)">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 2: Ayam Suwir Mercon -->
+<div class="product-item flex flex-col bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden active:scale-[0.98] transition-all">
+<div class="relative w-full aspect-[4/3] bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Savory cireng filled with spicy shredded chicken bathed in red bird eye chili sauce, cireng torn open showing juicy hot meat filling, studio culinary shoot, warm background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrzm65HYXsMNJ81QBv6pr74Rl3_BlRu2WJ0s91pOWcjihy-dk1PyCpL804zmqrNJo13X2pWud8cKu1TsqxeUFqe6Cnaj7YVOHHaAiaGDxKXd1dvQi2vhHnBKuks-e3MFKffvo13mCCR0t_f4oeuhtJ0E6RMX8cQUPhRUvILWs4sXIaoUdbTu9gTV_c1KxBZm0-DeTpn-HrO7QNQChI2k4yZkJUdqWMgTBOP4oZBnZH"/>
+<span class="absolute top-2 left-2 bg-primary text-on-primary px-2 py-0.5 rounded-md font-label-sm text-label-sm shadow-sm">
+            Best Seller
+          </span>
+</div>
+<div class="p-3 flex flex-col flex-1 justify-between gap-2">
+<div>
+<h3 class="font-title-md text-title-md text-on-surface line-clamp-1">Ayam Suwir Mercon</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Isi ayam pedas melimpah</p>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-headline-sm text-headline-sm text-primary">Rp 20.000</span>
+<button aria-label="Tambah Ayam Suwir Mercon" class="w-9 h-9 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-sm active:bg-primary-container transition-colors" onclick="addQuickItem('Cireng Ayam Suwir Mercon', 20000)">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 3: Keju Mozzarella -->
+<div class="product-item flex flex-col bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden active:scale-[0.98] transition-all">
+<div class="relative w-full aspect-[4/3] bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Mouthwatering melted stretchy mozzarella cheese pull inside a freshly fried golden chewy cireng snack, cinematic steam rising, high detail gourmet street snack photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvTj7PnsUl3ExdeKk481OiUQaQkq-h7o4_NFrTO6BwSGuIjEX9pCFibqOBpBLQbTh_6ljy-dY21sUMfJCbxe6JHoFjzfz0QrIx5e4NqERLaMSsvuUdqXibt3kIpSj_KW1DLPjOG5SVyGJpcvRoIMuUVM2NsdInww-oi700Hopp05wxGz4lhKd08BZowlL7cXGcn-szQil1YTqG6-dkTioiBnJPdcQY517_qQ68AId5"/>
+<span class="absolute top-2 left-2 bg-tertiary-container text-on-tertiary-container px-2 py-0.5 rounded-md font-label-sm text-label-sm shadow-sm">
+            Aneka Isi
+          </span>
+</div>
+<div class="p-3 flex flex-col flex-1 justify-between gap-2">
+<div>
+<h3 class="font-title-md text-title-md text-on-surface line-clamp-1">Keju Mozzarella</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Lelehan keju mulur gurih</p>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-headline-sm text-headline-sm text-primary">Rp 22.000</span>
+<button aria-label="Tambah Keju Mozzarella" class="w-9 h-9 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-sm active:bg-primary-container transition-colors" onclick="addQuickItem('Cireng Keju Mozzarella', 22000)">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 4: Pedas Daun Jeruk -->
+<div class="product-item flex flex-col bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden active:scale-[0.98] transition-all">
+<div class="relative w-full aspect-[4/3] bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Fried crispy tapioca cakes tossed in fragrant kaffir lime leaf seasoning and coarse chili powder, rich textured street food close up with appetizing warmth and vibrant red seasonings." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNVCpAdwzzqXsgmkhH2Kxy3AGwWo_ZlIO1sjyzdmeVNcZvxHnMWvx3W-vufEe1z_Jk9uLtQY6eyTlGf65aHPz09yXGyfkCFvTOcP6yv2DYsEE3xdNGnbCS6VBSVCCzlVVGa56klGGwVRiKXmNsbNeWkPtOG5WBlMdk1RjZhctvuKNJDaR-yypBkWswkBdJ_Fqd8sX0dkcePKXIX2RNtfmRKk6dSrBF8L9s7IbLc3An"/>
+<span class="absolute top-2 left-2 bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-md font-label-sm text-label-sm shadow-sm">
+            Goreng
+          </span>
+</div>
+<div class="p-3 flex flex-col flex-1 justify-between gap-2">
+<div>
+<h3 class="font-title-md text-title-md text-on-surface line-clamp-1">Pedas Daun Jeruk</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Aroma kaffir lime segar</p>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-headline-sm text-headline-sm text-primary">Rp 18.000</span>
+<button aria-label="Tambah Pedas Daun Jeruk" class="w-9 h-9 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-sm active:bg-primary-container transition-colors" onclick="addQuickItem('Cireng Pedas Daun Jeruk', 18000)">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 5: Mix Platter Primadona -->
+<div class="product-item flex flex-col bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden active:scale-[0.98] transition-all">
+<div class="relative w-full aspect-[4/3] bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Assorted cireng party platter platter featuring mix varieties of fried cireng, savory dipping sauces in small ramekins, and crispy crackers on a sleek modern wooden tray." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtnMQ8if2FTruEb-X_jfkbCLwlovfZ5UaIebfBL9nLP-kr9iHvKf05baYiVupxxpsvnr4heEe_GTnYrjm5F_VRg_xVthJpys_kWGjZiPJ7xU87X_lnbWL1lD-dHMSM0pSorivqGVM0h5TYXSXHRkPGBntUL7Lge1BJqWNIZwcq8CKey3e2ifkKTMLpjgFlB7uqiWqLHRjSaS-7mmUinI9dtpZdgXwGNL96n6YlNtkr"/>
+<span class="absolute top-2 left-2 bg-inverse-surface text-inverse-on-surface px-2 py-0.5 rounded-md font-label-sm text-label-sm shadow-sm">
+            Spesial
+          </span>
+</div>
+<div class="p-3 flex flex-col flex-1 justify-between gap-2">
+<div>
+<h3 class="font-title-md text-title-md text-on-surface line-clamp-1">Mix Platter Primadona</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Kombinasi 4 varian best</p>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-headline-sm text-headline-sm text-primary">Rp 28.000</span>
+<button aria-label="Tambah Mix Platter" class="w-9 h-9 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-sm active:bg-primary-container transition-colors" onclick="addQuickItem('Cireng Mix Platter Primadona', 28000)">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 6: Frozen Pack 10 pcs -->
+<div class="product-item flex flex-col bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden active:scale-[0.98] transition-all">
+<div class="relative w-full aspect-[4/3] bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Neat vacuum-sealed transparent packaging of 10 uncooked frozen cireng patties branded with orange Primadona logo label, frosty ice crystals, clean studio white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjgavD9AYGZh2IzG3IddO825jTfAvend2xpDzkZeszrXI_UXud46iXXyqBlHaE70nXMgcXfdS7qbsg1WMfFSRe2rBrEYahiC5YUhSRxA5UdAnwvHU6pKjgxsOM1QKxRKAjaTCTZVag8zIt3farfnZOPbRNK5hqqoljClfEAiXcjZ8aW0xjuazO8wOUCa20s0iblfDr4Lhi4YTJ2HuE0_0GD_zhHcTzy1A_1rQX9znk"/>
+<span class="absolute top-2 left-2 bg-surface-container-highest text-on-surface px-2 py-0.5 rounded-md font-label-sm text-label-sm shadow-sm">
+            Frozen
+          </span>
+</div>
+<div class="p-3 flex flex-col flex-1 justify-between gap-2">
+<div>
+<h3 class="font-title-md text-title-md text-on-surface line-clamp-1">Cireng Frozen Pack 10</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Vacuum pack siap goreng</p>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-headline-sm text-headline-sm text-primary">Rp 25.000</span>
+<button aria-label="Tambah Frozen Pack" class="w-9 h-9 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-sm active:bg-primary-container transition-colors" onclick="addQuickItem('Cireng Frozen Pack 10 pcs', 25000)">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Persistent Interactive Bottom Order Cart Sheet -->
+<section class="mt-space-lg px-space-md">
+<div class="bg-surface-container-lowest rounded-3xl p-space-md shadow-xl flex flex-col gap-space-md">
+<!-- Cart Header -->
+<div class="flex items-center justify-between pb-2 border-none">
+<div class="flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+</div>
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface">Keranjang Belanja</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="cart-item-count-text">3 Item Pesanan</span>
+</div>
+</div>
+<button class="font-label-sm text-label-sm text-error hover:bg-error-container px-2.5 py-1 rounded-lg transition-colors flex items-center gap-1" onclick="clearCart()">
+<span class="material-symbols-outlined text-[16px]">delete_sweep</span>
+          Kosongkan
+        </button>
+</div>
+<!-- Cart Item List -->
+<div class="flex flex-col gap-space-sm" id="cart-items-container">
+<!-- Cart Item 1 -->
+<div class="flex items-center justify-between bg-surface-container-low p-2.5 rounded-xl transition-all" id="cart-row-1">
+<div class="flex-1 min-w-0 pr-2">
+<h4 class="font-title-md text-title-md text-on-surface truncate">Cireng Ayam Suwir Mercon</h4>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Rp 20.000</span>
+<span class="w-1 h-1 rounded-full bg-on-surface-variant/40"></span>
+<span class="font-label-sm text-label-sm text-primary font-bold" id="item-subtotal-1">Rp 40.000</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<div class="flex items-center bg-surface-container-lowest rounded-lg p-0.5 shadow-sm">
+<button aria-label="Kurang Qty" class="w-7 h-7 flex items-center justify-center text-on-surface hover:bg-surface-container rounded transition-colors" onclick="updateQty(1, -1)">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="w-6 text-center font-title-md text-title-md text-on-surface" id="qty-1">2</span>
+<button aria-label="Tambah Qty" class="w-7 h-7 flex items-center justify-center text-on-surface hover:bg-surface-container rounded transition-colors" onclick="updateQty(1, 1)">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+<button aria-label="Hapus Item" class="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:text-error hover:bg-error-container/40 rounded-lg transition-colors" onclick="removeItem(1)">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<!-- Cart Item 2 -->
+<div class="flex items-center justify-between bg-surface-container-low p-2.5 rounded-xl transition-all" id="cart-row-2">
+<div class="flex-1 min-w-0 pr-2">
+<h4 class="font-title-md text-title-md text-on-surface truncate">Cireng Keju Mozzarella</h4>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Rp 22.000</span>
+<span class="w-1 h-1 rounded-full bg-on-surface-variant/40"></span>
+<span class="font-label-sm text-label-sm text-primary font-bold" id="item-subtotal-2">Rp 22.000</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<div class="flex items-center bg-surface-container-lowest rounded-lg p-0.5 shadow-sm">
+<button aria-label="Kurang Qty" class="w-7 h-7 flex items-center justify-center text-on-surface hover:bg-surface-container rounded transition-colors" onclick="updateQty(2, -1)">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="w-6 text-center font-title-md text-title-md text-on-surface" id="qty-2">1</span>
+<button aria-label="Tambah Qty" class="w-7 h-7 flex items-center justify-center text-on-surface hover:bg-surface-container rounded transition-colors" onclick="updateQty(2, 1)">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+<button aria-label="Hapus Item" class="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:text-error hover:bg-error-container/40 rounded-lg transition-colors" onclick="removeItem(2)">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<!-- Cart Item 3 -->
+<div class="flex items-center justify-between bg-surface-container-low p-2.5 rounded-xl transition-all" id="cart-row-3">
+<div class="flex-1 min-w-0 pr-2">
+<h4 class="font-title-md text-title-md text-on-surface truncate">Bumbu Rujak Pedas Manis</h4>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Rp 5.000</span>
+<span class="w-1 h-1 rounded-full bg-on-surface-variant/40"></span>
+<span class="font-label-sm text-label-sm text-primary font-bold" id="item-subtotal-3">Rp 5.000</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<div class="flex items-center bg-surface-container-lowest rounded-lg p-0.5 shadow-sm">
+<button aria-label="Kurang Qty" class="w-7 h-7 flex items-center justify-center text-on-surface hover:bg-surface-container rounded transition-colors" onclick="updateQty(3, -1)">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="w-6 text-center font-title-md text-title-md text-on-surface" id="qty-3">1</span>
+<button aria-label="Tambah Qty" class="w-7 h-7 flex items-center justify-center text-on-surface hover:bg-surface-container rounded transition-colors" onclick="updateQty(3, 1)">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+<button aria-label="Hapus Item" class="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:text-error hover:bg-error-container/40 rounded-lg transition-colors" onclick="removeItem(3)">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Payment Method Selection -->
+<div class="flex flex-col gap-2 pt-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Metode Pembayaran</label>
+<div class="grid grid-cols-3 gap-2" id="payment-methods">
+<button class="pay-method-btn flex flex-col items-center justify-center py-2.5 px-2 rounded-xl bg-surface-container text-on-surface font-label-sm text-label-sm gap-1 active:scale-95 transition-all" data-method="cash" onclick="selectPayment('cash')" type="button">
+<span class="text-base">💵</span>
+<span>Cash / Tunai</span>
+</button>
+<button class="pay-method-btn flex flex-col items-center justify-center py-2.5 px-2 rounded-xl bg-surface-container text-on-surface font-label-sm text-label-sm gap-1 active:scale-95 transition-all" data-method="transfer" onclick="selectPayment('transfer')" type="button">
+<span class="text-base">🏦</span>
+<span>Transfer Bank</span>
+</button>
+<button class="pay-method-btn active-payment flex flex-col items-center justify-center py-2.5 px-2 rounded-xl bg-primary text-on-primary font-label-sm text-label-sm gap-1 active:scale-95 shadow-sm transition-all" data-method="qris" onclick="selectPayment('qris')" type="button">
+<span class="text-base">📱</span>
+<span>QRIS Kasir</span>
+</button>
+</div>
+</div>
+<!-- Calculation Breakdown -->
+<div class="bg-surface-container-low rounded-2xl p-3.5 space-y-2">
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>Subtotal Pesanan</span>
+<span class="text-on-surface font-title-md text-title-md" id="calc-subtotal">Rp 67.000</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span class="flex items-center gap-1">
+            Pajak PB1 (0%)
+            <span class="text-[10px] px-1.5 py-0.2 bg-tertiary-container text-on-tertiary-container rounded">Diskon UMKM</span>
+</span>
+<span class="text-tertiary font-title-md text-title-md">Rp 0</span>
+</div>
+<div class="pt-2 flex items-center justify-between border-t border-on-surface-variant/10">
+<div>
+<span class="font-title-lg text-title-lg text-on-surface block">Total Tagihan</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sudah termasuk pembulatan</span>
+</div>
+<span class="font-num-display text-num-display text-primary" id="calc-total">Rp 67.000</span>
+</div>
+</div>
+<!-- Quick Cash Tender Hints -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm shrink-0 active:bg-surface-container-high transition-colors" onclick="setCashTender(67000)">Uang Pas</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm shrink-0 active:bg-surface-container-high transition-colors" onclick="setCashTender(70000)">Rp 70.000</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm shrink-0 active:bg-surface-container-high transition-colors" onclick="setCashTender(100000)">Rp 100.000</button>
+</div>
+<!-- Checkout Big Action Button -->
+<button class="w-full h-14 rounded-2xl bg-primary text-on-primary font-label-lg text-label-lg shadow-lg flex items-center justify-center gap-2 active:bg-primary-container active:scale-[0.99] transition-all" id="btn-process-checkout" onclick="openSuccessModal()">
+<span class="material-symbols-outlined text-[24px]">verified</span>
+<span id="btn-pay-label">Bayar Sekarang (Rp 67.000)</span>
+</button>
+</div>
+</section>
+<!-- Success Transaction Modal Dialog -->
+<div aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center p-space-md bg-inverse-surface/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-200" id="pos-success-modal" role="dialog">
+<div class="w-full max-w-sm bg-surface-container-lowest rounded-3xl p-space-md shadow-2xl flex flex-col items-center text-center transform scale-95 transition-transform duration-200" id="pos-success-dialog">
+<!-- Animated Delight Icon -->
+<div class="w-20 h-20 rounded-full bg-tertiary-fixed flex items-center justify-center mb-space-sm shadow-md">
+<span class="material-symbols-outlined text-[44px] text-on-tertiary-fixed" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-tertiary font-bold">Sukses Dibayar</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-1">Transaksi Berhasil!</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Pesanan telah masuk ke antrean dapur Cireng Primadona.</p>
+<!-- Transaction Slip Preview Box -->
+<div class="w-full bg-surface-container-low rounded-2xl p-space-sm my-space-md text-left space-y-2">
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>No. Transaksi</span>
+<span class="font-title-md text-title-md text-on-surface font-mono">#CP-20250524-0089</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>Waktu Kasir</span>
+<span class="text-on-surface">24 Mei 2025, 14:32 WIB</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>Metode Bayar</span>
+<span class="font-label-md text-label-md text-primary font-bold" id="receipt-payment-method">QRIS Primadona</span>
+</div>
+<div class="pt-2 border-t border-on-surface-variant/10 flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface">Total Lunas</span>
+<span class="font-num-keypad text-num-keypad text-tertiary" id="receipt-total-amount">Rp 67.000</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="w-full space-y-2">
+<button class="w-full h-12 rounded-xl bg-surface-container-high text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-2 active:bg-surface-container hover:bg-surface-container-highest transition-colors" onclick="printReceipt()">
+<span class="material-symbols-outlined text-[20px]">print</span>
+          Cetak Struk Thermal
+        </button>
+<button class="w-full h-12 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 active:bg-primary-container shadow-sm transition-colors" onclick="resetNewTransaction()">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+          Transaksi Baru
+        </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  let cartData = {
+    1: { name: 'Cireng Ayam Suwir Mercon', price: 20000, qty: 2 },
+    2: { name: 'Cireng Keju Mozzarella', price: 22000, qty: 1 },
+    3: { name: 'Bumbu Rujak Pedas Manis', price: 5000, qty: 1 }
+  };
+  let selectedPaymentMethod = 'qris';
+
+  function formatRupiah(val) {
+    return 'Rp ' + Number(val).toLocaleString('id-ID');
+  }
+
+  function recalculateCart() {
+    let total = 0;
+    let count = 0;
+    for (const id in cartData) {
+      const item = cartData[id];
+      total += item.price * item.qty;
+      count += item.qty;
+      const subEl = document.getElementById(`item-subtotal-${id}`);
+      if (subEl) subEl.textContent = formatRupiah(item.price * item.qty);
+      const qtyEl = document.getElementById(`qty-${id}`);
+      if (qtyEl) qtyEl.textContent = item.qty;
+    }
+
+    const subtotalEl = document.getElementById('calc-subtotal');
+    const totalEl = document.getElementById('calc-total');
+    const btnPayLabel = document.getElementById('btn-pay-label');
+    const badgeCount = document.getElementById('floating-badge-count');
+    const cartCountText = document.getElementById('cart-item-count-text');
+
+    if (subtotalEl) subtotalEl.textContent = formatRupiah(total);
+    if (totalEl) totalEl.textContent = formatRupiah(total);
+    if (btnPayLabel) btnPayLabel.textContent = `Bayar Sekarang (${formatRupiah(total)})`;
+    if (badgeCount) badgeCount.textContent = count;
+    if (cartCountText) cartCountText.textContent = `${count} Item Pesanan`;
+
+    const receiptTotal = document.getElementById('receipt-total-amount');
+    if (receiptTotal) receiptTotal.textContent = formatRupiah(total);
+  }
+
+  function updateQty(id, delta) {
+    if (!cartData[id]) return;
+    cartData[id].qty += delta;
+    if (cartData[id].qty <= 0) {
+      removeItem(id);
+      return;
+    }
+    recalculateCart();
+  }
+
+  function removeItem(id) {
+    delete cartData[id];
+    const row = document.getElementById(`cart-row-${id}`);
+    if (row) {
+      row.style.opacity = '0';
+      row.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        row.remove();
+        recalculateCart();
+      }, 150);
+    } else {
+      recalculateCart();
+    }
+  }
+
+  function clearCart() {
+    cartData = {};
+    const container = document.getElementById('cart-items-container');
+    if (container) {
+      container.innerHTML = `
+        <div class="py-6 flex flex-col items-center justify-center text-on-surface-variant">
+          <span class="material-symbols-outlined text-[32px] mb-1 opacity-60">remove_shopping_cart</span>
+          <span class="font-body-sm text-body-sm">Keranjang kasir kosong</span>
+        </div>
+      `;
+    }
+    recalculateCart();
+  }
+
+  function addQuickItem(name, price) {
+    const newId = Date.now();
+    cartData[newId] = { name: name, price: price, qty: 1 };
+    
+    const container = document.getElementById('cart-items-container');
+    if (container) {
+      const emptyNotice = container.querySelector('.opacity-60');
+      if (emptyNotice) container.innerHTML = '';
+
+      const div = document.createElement('div');
+      div.className = "flex items-center justify-between bg-surface-container-low p-2.5 rounded-xl transition-all";
+      div.id = `cart-row-${newId}`;
+      div.innerHTML = `
+        <div class="flex-1 min-w-0 pr-2">
+          <h4 class="font-title-md text-title-md text-on-surface truncate">${name}</h4>
+          <div class="flex items-center gap-2 mt-0.5">
+            <span class="font-body-sm text-body-sm text-on-surface-variant">${formatRupiah(price)}</span>
+            <span class="w-1 h-1 rounded-full bg-on-surface-variant/40"></span>
+            <span class="font-label-sm text-label-sm text-primary font-bold" id="item-subtotal-${newId}">${formatRupiah(price)}</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="flex items-center bg-surface-container-lowest rounded-lg p-0.5 shadow-sm">
+            <button onclick="updateQty(${newId}, -1)" class="w-7 h-7 flex items-center justify-center text-on-surface hover:bg-surface-container rounded transition-colors" aria-label="Kurang Qty">
+              <span class="material-symbols-outlined text-[16px]">remove</span>
+            </button>
+            <span class="w-6 text-center font-title-md text-title-md text-on-surface" id="qty-${newId}">1</span>
+            <button onclick="updateQty(${newId}, 1)" class="w-7 h-7 flex items-center justify-center text-on-surface hover:bg-surface-container rounded transition-colors" aria-label="Tambah Qty">
+              <span class="material-symbols-outlined text-[16px]">add</span>
+            </button>
+          </div>
+          <button onclick="removeItem(${newId})" class="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:text-error hover:bg-error-container/40 rounded-lg transition-colors" aria-label="Hapus Item">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+      `;
+      container.prepend(div);
+    }
+    recalculateCart();
+  }
+
+  function selectPayment(method) {
+    selectedPaymentMethod = method;
+    document.querySelectorAll('.pay-method-btn').forEach(btn => {
+      if (btn.getAttribute('data-method') === method) {
+        btn.className = 'pay-method-btn active-payment flex flex-col items-center justify-center py-2.5 px-2 rounded-xl bg-primary text-on-primary font-label-sm text-label-sm gap-1 active:scale-95 shadow-sm transition-all';
+      } else {
+        btn.className = 'pay-method-btn flex flex-col items-center justify-center py-2.5 px-2 rounded-xl bg-surface-container text-on-surface font-label-sm text-label-sm gap-1 active:scale-95 transition-all';
+      }
+    });
+
+    const receiptPayment = document.getElementById('receipt-payment-method');
+    if (receiptPayment) {
+      if (method === 'cash') receiptPayment.textContent = 'Tunai / Cash';
+      else if (method === 'transfer') receiptPayment.textContent = 'Transfer Bank BCA';
+      else receiptPayment.textContent = 'QRIS Primadona';
+    }
+  }
+
+  function setCashTender(amount) {
+    selectPayment('cash');
+    const btnPayLabel = document.getElementById('btn-pay-label');
+    if (btnPayLabel) {
+      btnPayLabel.textContent = `Terima ${formatRupiah(amount)} (Lanjut)`;
+    }
+  }
+
+  function openSuccessModal() {
+    const modal = document.getElementById('pos-success-modal');
+    const dialog = document.getElementById('pos-success-dialog');
+    if (!modal || !dialog) return;
+
+    modal.classList.remove('hidden');
+    requestAnimationFrame(() => {
+      modal.classList.remove('opacity-0');
+      dialog.classList.remove('scale-95');
+      dialog.classList.add('scale-100');
+    });
+  }
+
+  function closeSuccessModal() {
+    const modal = document.getElementById('pos-success-modal');
+    const dialog = document.getElementById('pos-success-dialog');
+    if (!modal || !dialog) return;
+
+    modal.classList.add('opacity-0');
+    dialog.classList.remove('scale-100');
+    dialog.classList.add('scale-95');
+    setTimeout(() => {
+      modal.classList.add('hidden');
+    }, 200);
+  }
+
+  function printReceipt() {
+    alert('Mencetak struk kasir melalui Bluetooth Thermal Printer...');
+  }
+
+  function resetNewTransaction() {
+    closeSuccessModal();
+    cartData = {
+      1: { name: 'Cireng Ayam Suwir Mercon', price: 20000, qty: 1 }
+    };
+    const container = document.getElementById('cart-items-container');
+    if (container) {
+      container.innerHTML = `
+        <div class="flex items-center justify-between bg-surface-container-low p-2.5 rounded-xl transition-all" id="cart-row-1">
+          <div class="flex-1 min-w-0 pr-2">
+            <h4 class="font-title-md text-title-md text-on-surface truncate">Cireng Ayam Suwir Mercon</h4>
+            <div class="flex items-center gap-2 mt-0.5">
+              <span class="font-body-sm text-body-sm text-on-surface-variant">Rp 20.000</span>
+              <span class="w-1 h-1 rounded-full bg-on-surface-variant/40"></span>
+              <span class="font-label-sm text-label-sm text-primary font-bold" id="item-subtotal-1">Rp 20.000</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center bg-surface-container-lowest rounded-lg p-0.5 shadow-sm">
+              <button onclick="updateQty(1, -1)" class="w-7 h-7 flex items-center justify-center text-on-surface hover:bg-surface-container rounded transition-colors" aria-label="Kurang Qty">
+                <span class="material-symbols-outlined text-[16px]">remove</span>
+              </button>
+              <span class="w-6 text-center font-title-md text-title-md text-on-surface" id="qty-1">1</span>
+              <button onclick="updateQty(1, 1)" class="w-7 h-7 flex items-center justify-center text-on-surface hover:bg-surface-container rounded transition-colors" aria-label="Tambah Qty">
+                <span class="material-symbols-outlined text-[16px]">add</span>
+              </button>
+            </div>
+            <button onclick="removeItem(1)" class="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:text-error hover:bg-error-container/40 rounded-lg transition-colors" aria-label="Hapus Item">
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+    recalculateCart();
+  }
+
+  // Category Pill switching interactions
+  document.querySelectorAll('.cat-pill').forEach(pill => {
+    pill.addEventListener('click', function() {
+      document.querySelectorAll('.cat-pill').forEach(p => {
+        p.classList.remove('bg-primary', 'text-on-primary');
+        p.classList.add('bg-surface-container-lowest', 'text-on-surface');
+      });
+      this.classList.remove('bg-surface-container-lowest', 'text-on-surface');
+      this.classList.add('bg-primary', 'text-on-primary');
+    });
+  });
+
+  // Floating Cart quick jump
+  const btnScrollCart = document.getElementById('btn-open-cart-floating');
+  btnScrollCart?.addEventListener('click', () => {
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  });
+
+  // Initialize
+  recalculateCart();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-1px_12px_rgba(0,0,0,0.06)]" data-active-classes="text-primary font-bold"><div class="flex justify-between items-center h-16 px-space-xs"><a class="flex-1 flex flex-col items-center justify-center h-full text-on-surface-variant hover:text-on-surface transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[22px]">dashboard</span><span class="font-label-sm text-label-sm mt-0.5">Ikhtisar</span></a><a aria-current="page" class="flex-1 flex flex-col items-center justify-center h-full transition-colors text-primary font-bold" data-path="kasir" href="#"><span class="material-symbols-outlined text-[22px]">point_of_sale</span><span class="font-label-sm text-label-sm mt-0.5">Kasir</span></a><a class="flex-1 flex flex-col items-center justify-center h-full text-on-surface-variant hover:text-on-surface transition-colors" data-path="produk" href="#"><span class="material-symbols-outlined text-[22px]">inventory_2</span><span class="font-label-sm text-label-sm mt-0.5">Produk</span></a><a class="flex-1 flex flex-col items-center justify-center h-full text-on-surface-variant hover:text-on-surface transition-colors" data-path="riwayat" href="#"><span class="material-symbols-outlined text-[22px]">receipt_long</span><span class="font-label-sm text-label-sm mt-0.5">Riwayat</span></a><a class="flex-1 flex flex-col items-center justify-center h-full text-on-surface-variant hover:text-on-surface transition-colors" data-path="analisis" href="#"><span class="material-symbols-outlined text-[22px]">monitoring</span><span class="font-label-sm text-label-sm mt-0.5">Analisis</span></a></div></nav><div class="fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-sm hidden opacity-0 transition-opacity duration-200" id="profile-drawer-backdrop"></div><aside class="fixed top-0 left-0 bottom-0 z-50 w-72 max-w-[80vw] bg-surface-container-lowest shadow-2xl flex flex-col -translate-x-full transition-transform duration-300 ease-out pt-safe pb-safe" id="side-drawer"><div class="p-space-md flex items-center justify-between"><div class="flex items-center gap-space-xs"><img alt="Logo Cireng Primadona" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUy7CSo5Fz2pqYlRfvNIKhS6nbvQtMooEtQ_3W1c5HwWrUhOBpNnPMa8z8DhBw-bR6zO4fAzi7la6hhVLC1U-SRmasyhETyiRfbXfNBOQ5pKGaGrk5ya5X_WcZhKU15rdUgkZFHLUMr_msyUOvBOAPJGgj72wtbLIN49oLEh6JgBKHKkeiVCYdYokBhifwaua64-8q2lSiJBbu37pIvFBmR4WRcuWLxfEJAuTBGtJ0"/><span class="font-title-lg text-title-lg text-on-surface">Navigasi POS</span></div><button class="w-11 h-11 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container" id="btn-close-drawer"><span class="material-symbols-outlined text-[22px]">close</span></button></div><div class="flex-1 overflow-y-auto px-space-xs py-space-xs space-y-1"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl text-on-surface hover:bg-surface-container transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[22px] text-primary">dashboard</span><span class="font-title-md text-title-md">Dashboard (Ikhtisar)</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl text-on-surface hover:bg-surface-container transition-colors" data-path="kasir" href="#"><span class="material-symbols-outlined text-[22px] text-primary">point_of_sale</span><span class="font-title-md text-title-md">Kasir POS</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl text-on-surface hover:bg-surface-container transition-colors" data-path="produk" href="#"><span class="material-symbols-outlined text-[22px] text-primary">inventory_2</span><span class="font-title-md text-title-md">Katalog &amp; Stok</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl text-on-surface hover:bg-surface-container transition-colors" data-path="riwayat" href="#"><span class="material-symbols-outlined text-[22px] text-primary">receipt_long</span><span class="font-title-md text-title-md">Riwayat Penjualan</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl text-on-surface hover:bg-surface-container transition-colors" data-path="analisis" href="#"><span class="material-symbols-outlined text-[22px] text-primary">monitoring</span><span class="font-title-md text-title-md">Analisis &amp; Insight</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl text-on-surface hover:bg-surface-container transition-colors" data-path="pengaturan" href="#"><span class="material-symbols-outlined text-[22px] text-primary">settings</span><span class="font-title-md text-title-md">Pengaturan Toko</span></a></div><div class="p-space-md bg-surface-container-low rounded-t-2xl"><div class="flex items-center gap-space-sm mb-space-sm"><img alt="Profile" class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE1NohZ4aFC9U_vTJ-kmECsFgRBZPJY1cValP3E3ST238rCQL_WYS6qulSDHlFYI2qEwKZPGtlzZgCD5fGMgIJrN2XAjbr6FVY4VHDaMELB38kEd_mOjRwA69rayL0YeBMELzMp_p1yZ9anN_ykiSY5gd40IwDg5k43mEJw_50e6IDK-P_1SlfckoyL1disp9Q0DzVS3HIA67DQCcaw2m8sWZDlofRoZHrorQO4n_R"/><div class="min-w-0"><div class="font-title-md text-title-md text-on-surface truncate">Dewi Sartika</div><div class="font-label-sm text-label-sm text-on-surface-variant truncate">Kasir Shift Pagi</div></div></div><button class="w-full h-11 rounded-xl bg-error-container text-on-error-container font-label-lg text-label-lg flex items-center justify-center gap-space-xs hover:bg-error hover:text-on-error transition-colors"><span class="material-symbols-outlined text-[20px]">logout</span>Keluar Sesi</button></div></aside><div class="fixed top-20 right-4 z-50 w-72 bg-surface-container-lowest rounded-2xl shadow-[0_16px_36px_-6px_rgba(30,41,59,0.16)] p-space-md hidden transition-all" id="profile-modal"><div class="flex items-center gap-space-sm mb-space-md"><img alt="Profile" class="w-12 h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE1NohZ4aFC9U_vTJ-kmECsFgRBZPJY1cValP3E3ST238rCQL_WYS6qulSDHlFYI2qEwKZPGtlzZgCD5fGMgIJrN2XAjbr6FVY4VHDaMELB38kEd_mOjRwA69rayL0YeBMELzMp_p1yZ9anN_ykiSY5gd40IwDg5k43mEJw_50e6IDK-P_1SlfckoyL1disp9Q0DzVS3HIA67DQCcaw2m8sWZDlofRoZHrorQO4n_R"/><div class="min-w-0"><div class="font-title-lg text-title-lg text-on-surface leading-snug truncate">Dewi Sartika</div><div class="font-label-sm text-label-sm text-tertiary font-bold truncate">Kasir Shift Pagi</div><div class="font-body-sm text-body-sm text-on-surface-variant truncate">ID: KASIR-004</div></div></div><div class="space-y-1 mb-space-md"><a class="flex items-center gap-space-xs py-2 px-3 rounded-lg text-on-surface hover:bg-surface-container font-label-md text-label-md transition-colors" data-path="pengaturan" href="#"><span class="material-symbols-outlined text-[18px]">manage_accounts</span>Kelola Akun</a><div class="flex items-center justify-between py-2 px-3 text-on-surface-variant font-label-md text-label-md"><span>Status Kas</span><span class="text-tertiary font-bold">Aktif Terbuka</span></div></div><button class="w-full h-11 rounded-xl bg-error-container text-on-error-container hover:bg-error hover:text-on-error font-label-lg text-label-lg flex items-center justify-center gap-space-xs transition-colors"><span class="material-symbols-outlined text-[18px]">logout</span>Logout</button></div><script>const openBtn = document.getElementById('btn-open-drawer'); const closeBtn = document.getElementById('btn-close-drawer'); const drawer = document.getElementById('side-drawer'); const backdrop = document.getElementById('profile-drawer-backdrop'); const profileBtn = document.getElementById('btn-profile'); const profileModal = document.getElementById('profile-modal'); function toggleDrawer(show) { if (show) { backdrop.classList.remove('hidden'); requestAnimationFrame(() => backdrop.classList.remove('opacity-0')); drawer.classList.remove('-translate-x-full'); } else { backdrop.classList.add('opacity-0'); drawer.classList.add('-translate-x-full'); setTimeout(() => backdrop.classList.add('hidden'), 200); } } function toggleProfileModal() { profileModal.classList.toggle('hidden'); } openBtn?.addEventListener('click', () => toggleDrawer(true)); closeBtn?.addEventListener('click', () => toggleDrawer(false)); backdrop?.addEventListener('click', () => { toggleDrawer(false); profileModal.classList.add('hidden'); }); profileBtn?.addEventListener('click', (e) => { e.stopPropagation(); toggleProfileModal(); }); document.addEventListener('click', (e) => { if (!profileModal.contains(e.target) && e.target !== profileBtn) { profileModal.classList.add('hidden'); } });</script></body></html>

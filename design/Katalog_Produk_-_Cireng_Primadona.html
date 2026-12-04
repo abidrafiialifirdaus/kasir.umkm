@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;font-family:'Plus Jakarta Sans',sans-serif;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: 'class', theme: { extend: { colors: { 'surface-container-low': '#f0f3ff', 'tertiary-container': '#00855b', 'on-tertiary-fixed': '#002113', 'on-tertiary-fixed-variant': '#005236', 'inverse-surface': '#263143', 'on-surface': '#111c2d', 'tertiary': '#006947', 'on-primary-fixed-variant': '#862300', 'secondary-fixed-dim': '#ffb95f', 'inverse-on-surface': '#ecf1ff', 'outline': '#8d7168', 'secondary': '#855300', 'on-secondary': '#ffffff', 'surface-container-lowest': '#ffffff', 'error-container': '#ffdad6', 'primary-fixed-dim': '#ffb59f', 'on-secondary-container': '#684000', 'surface-container': '#e7eeff', 'error': '#ba1a1a', 'surface-dim': '#cfdaf2', 'tertiary-fixed': '#6ffbbe', 'primary': '#ab2f00', 'surface-tint': '#af3101', 'on-background': '#111c2d', 'on-tertiary': '#ffffff', 'on-error-container': '#93000a', 'surface-container-high': '#dee8ff', 'inverse-primary': '#ffb59f', 'secondary-container': '#fea619', 'surface': '#f9f9ff', 'on-primary-fixed': '#3a0a00', 'surface-variant': '#d8e3fb', 'tertiary-fixed-dim': '#4edea3', 'secondary-fixed': '#ffddb8', 'on-primary': '#ffffff', 'background': '#f9f9ff', 'primary-fixed': '#ffdbd1', 'surface-bright': '#f9f9ff', 'outline-variant': '#e2bfb5', 'on-secondary-fixed-variant': '#653e00', 'on-surface-variant': '#59413a', 'primary-container': '#ce461a', 'surface-container-highest': '#d8e3fb', 'on-tertiary-container': '#f5fff6', 'on-primary-container': '#fffbff', 'on-secondary-fixed': '#2a1700', 'on-error': '#ffffff' }, borderRadius: { 'DEFAULT': '0.25rem', 'lg': '0.5rem', 'xl': '0.75rem', 'full': '9999px' }, spacing: { 'space-md': '1rem', 'gutter-desktop': '1.5rem', 'margin': '1rem', 'space-2xl': '3rem', 'space-xxs': '0.25rem', 'space-xs': '0.5rem', 'space-xl': '2rem', 'margin-tablet': '1.5rem', 'space-lg': '1.5rem', 'gutter-tablet': '1.25rem', 'margin-desktop': '2rem', 'gutter': '1rem', 'space-sm': '0.75rem' }, fontFamily: { 'headline-sm': ['Plus Jakarta Sans'], 'title-lg': ['Plus Jakarta Sans'], 'body-md': ['Plus Jakarta Sans'], 'num-keypad': ['Plus Jakarta Sans'], 'title-md': ['Plus Jakarta Sans'], 'headline-lg': ['Plus Jakarta Sans'], 'label-lg': ['Plus Jakarta Sans'], 'body-lg': ['Plus Jakarta Sans'], 'headline-md': ['Plus Jakarta Sans'], 'label-md': ['Plus Jakarta Sans'], 'num-display': ['Plus Jakarta Sans'], 'label-sm': ['Plus Jakarta Sans'], 'display-lg': ['Plus Jakarta Sans'], 'display-lg-mobile': ['Plus Jakarta Sans'], 'body-sm': ['Plus Jakarta Sans'] }, fontSize: { 'headline-sm': ['18px', { lineHeight: '24px', fontWeight: '600' }], 'title-lg': ['16px', { lineHeight: '22px', fontWeight: '700' }], 'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }], 'num-keypad': ['24px', { lineHeight: '32px', fontWeight: '700' }], 'title-md': ['14px', { lineHeight: '20px', fontWeight: '600' }], 'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.01em', fontWeight: '700' }], 'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '700' }], 'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }], 'headline-md': ['22px', { lineHeight: '28px', fontWeight: '700' }], 'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }], 'num-display': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '800' }], 'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.02em', fontWeight: '600' }], 'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '800' }], 'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.01em', fontWeight: '800' }], 'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-space-md flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs min-w-0"><button aria-label="Buka Menu Navigasi" class="w-11 h-11 -ml-2 rounded-xl flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors" id="btn-open-drawer"><span class="material-symbols-outlined text-[24px]">menu</span></button><img alt="Logo Cireng Primadona" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUy7CSo5Fz2pqYlRfvNIKhS6nbvQtMooEtQ_3W1c5HwWrUhOBpNnPMa8z8DhBw-bR6zO4fAzi7la6hhVLC1U-SRmasyhETyiRfbXfNBOQ5pKGaGrk5ya5X_WcZhKU15rdUgkZFHLUMr_msyUOvBOAPJGgj72wtbLIN49oLEh6JgBKHKkeiVCYdYokBhifwaua64-8q2lSiJBbu37pIvFBmR4WRcuWLxfEJAuTBGtJ0"/><div class="flex flex-col min-w-0"><span class="font-label-lg text-label-lg text-primary truncate leading-tight">Cireng Primadona</span><span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 truncate"><span class="w-1.5 h-1.5 rounded-full bg-tertiary shrink-0"></span>Cabang Utama</span></div></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="Notifikasi" class="relative w-11 h-11 rounded-xl flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary ring-2 ring-surface"></span></button><button aria-label="Profil Kasir" class="p-0.5 rounded-full hover:ring-2 ring-primary transition-all focus:outline-none" id="btn-profile"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE1NohZ4aFC9U_vTJ-kmECsFgRBZPJY1cValP3E3ST238rCQL_WYS6qulSDHlFYI2qEwKZPGtlzZgCD5fGMgIJrN2XAjbr6FVY4VHDaMELB38kEd_mOjRwA69rayL0YeBMELzMp_p1yZ9anN_ykiSY5gd40IwDg5k43mEJw_50e6IDK-P_1SlfckoyL1disp9Q0DzVS3HIA67DQCcaw2m8sWZDlofRoZHrorQO4n_R"/></button></div></div></header><main class="flex-1 w-full bg-surface pt-16 pb-20"><div class="flex flex-col w-full">
+<!-- Content Header Area -->
+<div class="px-space-md pt-space-xs pb-space-sm bg-surface">
+<div class="flex items-center justify-between gap-space-xs mb-space-xs">
+<div class="flex items-center gap-space-xs min-w-0">
+<h1 class="font-headline-md text-headline-md text-on-surface truncate">Manajemen Produk</h1>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm whitespace-nowrap">
+          Total 18 Aktif
+        </span>
+</div>
+<button class="h-11 px-3.5 bg-primary text-on-primary rounded-xl font-label-lg text-label-lg flex items-center gap-1.5 shadow-md active:bg-primary-container transition-all shrink-0" id="btn-add-product">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>Tambah</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Kelola ketersediaan stok, harga jual, dan modal etalase cabang</p>
+</div>
+<!-- Search & Category Filters -->
+<div class="px-space-md py-space-xs bg-surface space-y-space-xs sticky top-16 z-30 shadow-sm bg-surface/95 backdrop-blur-md">
+<!-- Search Bar -->
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full h-12 pl-11 pr-10 bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant/60 rounded-xl font-body-md text-body-md shadow-[0_2px_8px_-2px_rgba(30,41,59,0.06)] focus:outline-none focus:shadow-md transition-shadow" id="product-search-input" placeholder="Cari nama produk, SKU..." type="search"/>
+<button class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface" id="search-clear-btn">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+</button>
+</div>
+<!-- Category Pills Filter -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+<button class="cat-pill active-pill shrink-0 px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-sm transition-all" data-category="all">
+        Semua (18)
+      </button>
+<button class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-sm hover:bg-surface-container transition-all" data-category="cireng-goreng">
+        Cireng Goreng (8)
+      </button>
+<button class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-sm hover:bg-surface-container transition-all" data-category="aneka-isi">
+        Aneka Isi (6)
+      </button>
+<button class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-sm hover:bg-surface-container transition-all" data-category="cireng-frozen">
+        Cireng Frozen (3)
+      </button>
+<button class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-sm hover:bg-surface-container transition-all" data-category="topping">
+        Topping &amp; Saus (1)
+      </button>
+</div>
+</div>
+<!-- Product List Stream -->
+<div class="px-space-md py-space-sm space-y-space-sm">
+<!-- Card 1: Cireng Original Crispy -->
+<div class="product-card group relative bg-surface-container-lowest rounded-2xl p-space-sm shadow-[0_2px_10px_-2px_rgba(30,41,59,0.06)] hover:shadow-md transition-shadow" data-category="cireng-goreng" data-title="cireng original crispy">
+<div class="flex gap-space-sm">
+<div class="relative w-24 h-24 rounded-xl overflow-hidden bg-surface-container-low shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Golden crispy sundanese cireng snack on warm wooden tray, garnished with green fresh scallions, vibrant warm restaurant lighting, appetizing golden brown crust, close up food commercial photography style with warm terracotta background accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCo1EyFLfs4o-72cLg0uvY3Sw7s4PKiDonp9vflEsR2ijRaFGcVfUNj6ZQbnsTHlpJRdabP84311dd1-YHk1wJ9zta-BS2e9KCGdSANACgvkaYt0p3ggwLxvvR_hKNY3nZYDrepHjSiErmzp6ThizRxGz6nP9hqd4oEoXymNqZ1PDoRQXj390mpDMoM9VWMDhUB2zSUDsY86FHXlgzCH_mGgEjEXJO5PkjSj4_adevn"/>
+<span class="absolute bottom-1 right-1 bg-inverse-surface/80 backdrop-blur-xs text-inverse-on-surface font-label-sm text-label-sm px-1.5 py-0.5 rounded-md">
+            SKU-CR01
+          </span>
+</div>
+<div class="flex-1 min-w-0 flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between gap-1">
+<h2 class="font-title-lg text-title-lg text-on-surface truncate leading-snug">Cireng Original Crispy</h2>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Tersedia
+              </span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span>Cireng Goreng</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-tertiary font-bold">Stok: 120 pack</span>
+</p>
+</div>
+<div class="mt-2 pt-2 bg-surface-container-low/60 rounded-xl px-2.5 py-1.5 flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Jual / Pcs</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">Rp 15.000</span>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">HPP: Rp 8.000</span>
+<span class="inline-flex items-center font-label-sm text-label-sm text-tertiary font-bold bg-tertiary-fixed/60 px-1.5 py-0.5 rounded">
+                Margin +46%
+              </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Action Toolbar -->
+<div class="mt-space-xs pt-space-xs flex items-center justify-between border-t border-surface-container-high/40">
+<div class="flex items-center gap-1">
+<button class="btn-adjust-stock h-9 px-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-1 transition-colors" data-name="Cireng Original Crispy" data-stock="120">
+<span class="material-symbols-outlined text-[16px] text-primary">inventory</span>
+<span>Ubah Stok</span>
+</button>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-9 h-9 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors" title="Edit Produk">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="w-9 h-9 rounded-lg bg-error-container/40 hover:bg-error-container text-error flex items-center justify-center transition-colors" title="Hapus Produk">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2: Cireng Ayam Suwir Pedas -->
+<div class="product-card group relative bg-surface-container-lowest rounded-2xl p-space-sm shadow-[0_2px_10px_-2px_rgba(30,41,59,0.06)] hover:shadow-md transition-shadow" data-category="aneka-isi" data-title="cireng ayam suwir pedas">
+<div class="flex gap-space-sm">
+<div class="relative w-24 h-24 rounded-xl overflow-hidden bg-surface-container-low shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Golden crisp cireng pastry stuffed with glowing spicy shredded chicken filling, chili pepper flakes spilling slightly, steam rising, warm restaurant ambient studio lighting, tempting food styling, rich orange tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-y8Bg7dJZOdE8DrnnYMFGL76XX7UN4945Mw1oO973RWWHG50sBA53Ft805DMpe2m5fDSvklQcxWrwz0oi5Ld0CL6U5y9DoI0ZkoGy5ghOQ79rRVhArOPmPkz2R9DjGG6OhJ4izc5vG7M7G3jA7Gqy_2X0mONnEpSrWpk10D8PGtpzCtGqz48UsXoB7I2dOAu0caB8rLjJ3T02r1rfG5guZX93dAH6L85NRDIvT-oA"/>
+<span class="absolute bottom-1 right-1 bg-inverse-surface/80 backdrop-blur-xs text-inverse-on-surface font-label-sm text-label-sm px-1.5 py-0.5 rounded-md">
+            SKU-CR02
+          </span>
+</div>
+<div class="flex-1 min-w-0 flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between gap-1">
+<h2 class="font-title-lg text-title-lg text-on-surface truncate leading-snug">Cireng Ayam Suwir Pedas</h2>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Tersedia
+              </span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span>Aneka Isi</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-tertiary font-bold">Stok: 85 pack</span>
+</p>
+</div>
+<div class="mt-2 pt-2 bg-surface-container-low/60 rounded-xl px-2.5 py-1.5 flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Jual / Pcs</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">Rp 20.000</span>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">HPP: Rp 11.500</span>
+<span class="inline-flex items-center font-label-sm text-label-sm text-tertiary font-bold bg-tertiary-fixed/60 px-1.5 py-0.5 rounded">
+                Margin +42%
+              </span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-xs pt-space-xs flex items-center justify-between border-t border-surface-container-high/40">
+<div class="flex items-center gap-1">
+<button class="btn-adjust-stock h-9 px-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-1 transition-colors" data-name="Cireng Ayam Suwir Pedas" data-stock="85">
+<span class="material-symbols-outlined text-[16px] text-primary">inventory</span>
+<span>Ubah Stok</span>
+</button>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-9 h-9 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors" title="Edit Produk">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="w-9 h-9 rounded-lg bg-error-container/40 hover:bg-error-container text-error flex items-center justify-center transition-colors" title="Hapus Produk">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3: Cireng Keju Mozzarella (Stok Menipis) -->
+<div class="product-card group relative bg-surface-container-lowest rounded-2xl p-space-sm shadow-[0_2px_10px_-2px_rgba(30,41,59,0.06)] hover:shadow-md transition-shadow" data-category="aneka-isi" data-title="cireng keju mozzarella">
+<div class="flex gap-space-sm">
+<div class="relative w-24 h-24 rounded-xl overflow-hidden bg-surface-container-low shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Melted stretchy mozzarella cheese oozing out of a crispy deep fried cireng, golden warm yellow cheese pull, macro food photography on dark rustic plate, warm ambient culinary light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtU3thuhZNT8LRhRX6b3xzyHEcFTSWStxPvSOtOe4QU4oRtI3orwpqTBg8EBTPwa6Quavq3llbxp0IhHe8CIcBZZJceFU5qHjjf3yuy59sZgKSnUvQiPoLs9WlFluBcRGAqfc3_nfgfR7MWTNWthem4LaSzOEBCDi0LnTAPNmlx0hdIf6A4xZh4zqf4qc9kSS0SssBDQsDA--yc9M6w3rxXprii-4myBSZblej11LK"/>
+<span class="absolute bottom-1 right-1 bg-inverse-surface/80 backdrop-blur-xs text-inverse-on-surface font-label-sm text-label-sm px-1.5 py-0.5 rounded-md">
+            SKU-CR03
+          </span>
+</div>
+<div class="flex-1 min-w-0 flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between gap-1">
+<h2 class="font-title-lg text-title-lg text-on-surface truncate leading-snug">Cireng Keju Mozzarella</h2>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container animate-pulse"></span>
+                Stok Menipis
+              </span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span>Aneka Isi</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-secondary font-bold">Stok: 14 pack tersisa!</span>
+</p>
+</div>
+<div class="mt-2 pt-2 bg-surface-container-low/60 rounded-xl px-2.5 py-1.5 flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Jual / Pcs</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">Rp 22.000</span>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">HPP: Rp 13.000</span>
+<span class="inline-flex items-center font-label-sm text-label-sm text-tertiary font-bold bg-tertiary-fixed/60 px-1.5 py-0.5 rounded">
+                Margin +41%
+              </span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-xs pt-space-xs flex items-center justify-between border-t border-surface-container-high/40">
+<div class="flex items-center gap-1">
+<button class="btn-adjust-stock h-9 px-2.5 rounded-lg bg-secondary-fixed/50 hover:bg-secondary-fixed text-on-secondary-fixed-variant font-label-md text-label-md flex items-center gap-1 transition-colors" data-name="Cireng Keju Mozzarella" data-stock="14">
+<span class="material-symbols-outlined text-[16px] text-secondary">notification_important</span>
+<span>Restock Segera</span>
+</button>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-9 h-9 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors" title="Edit Produk">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="w-9 h-9 rounded-lg bg-error-container/40 hover:bg-error-container text-error flex items-center justify-center transition-colors" title="Hapus Produk">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 4: Cireng Mix Platter Primadona -->
+<div class="product-card group relative bg-surface-container-lowest rounded-2xl p-space-sm shadow-[0_2px_10px_-2px_rgba(30,41,59,0.06)] hover:shadow-md transition-shadow" data-category="cireng-goreng" data-title="cireng mix platter primadona">
+<div class="flex gap-space-sm">
+<div class="relative w-24 h-24 rounded-xl overflow-hidden bg-surface-container-low shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Generous combo assortment plate of mixed assorted cireng varieties, served with three spicy colorful dipping sauces in small white ceramic ramekins, rustic banana leaf styling, premium Indonesian food presentation" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMyGvv1e86uAy5W9cxTM1K2rKFXYLp7-2LlzCgEKxC8pOLys45CCEiqGA_LKMwDTEsAxoIg_Ocyj72qjjW-FyuqGzinLUHuxjyuAbyL_3SnvYG6y_K4hhc7LwmoPaHrPXljBQSomxfID5AVGB7FOi36-f3rH7fB2PcYlJeCf0NbSWv1AB66NQiLJ-_WYvjvW4r3HC_-iTMv1DJ2AoHHhCkddNTf2ehWRyzzjkyApkR"/>
+<span class="absolute bottom-1 right-1 bg-inverse-surface/80 backdrop-blur-xs text-inverse-on-surface font-label-sm text-label-sm px-1.5 py-0.5 rounded-md">
+            SKU-CR04
+          </span>
+</div>
+<div class="flex-1 min-w-0 flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between gap-1">
+<h2 class="font-title-lg text-title-lg text-on-surface truncate leading-snug">Cireng Mix Platter</h2>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Tersedia
+              </span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span>Spesial Menu</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-tertiary font-bold">Stok: 40 porsi</span>
+</p>
+</div>
+<div class="mt-2 pt-2 bg-surface-container-low/60 rounded-xl px-2.5 py-1.5 flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Jual / Pcs</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">Rp 28.000</span>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">HPP: Rp 15.000</span>
+<span class="inline-flex items-center font-label-sm text-label-sm text-tertiary font-bold bg-tertiary-fixed/60 px-1.5 py-0.5 rounded">
+                Margin +46%
+              </span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-xs pt-space-xs flex items-center justify-between border-t border-surface-container-high/40">
+<div class="flex items-center gap-1">
+<button class="btn-adjust-stock h-9 px-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-1 transition-colors" data-name="Cireng Mix Platter" data-stock="40">
+<span class="material-symbols-outlined text-[16px] text-primary">inventory</span>
+<span>Ubah Stok</span>
+</button>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-9 h-9 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors" title="Edit Produk">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="w-9 h-9 rounded-lg bg-error-container/40 hover:bg-error-container text-error flex items-center justify-center transition-colors" title="Hapus Produk">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 5: Cireng Frozen Kemasan Vacum -->
+<div class="product-card group relative bg-surface-container-lowest rounded-2xl p-space-sm shadow-[0_2px_10px_-2px_rgba(30,41,59,0.06)] hover:shadow-md transition-shadow" data-category="cireng-frozen" data-title="cireng frozen kemasan vacum">
+<div class="flex gap-space-sm">
+<div class="relative w-24 h-24 rounded-xl overflow-hidden bg-surface-container-low shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Neat transparent vacuum sealed packaging containing frozen raw white cireng pieces with branded orange sticker label Cireng Primadona, studio backdrop with soft ice mist and clean product lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWaL4HM-poU3rG3vPJhWGZ948IR0mWFiCLVqt8rjSRIGYl2K12zVSh0QALUvrwHxkJTWzgAq8f4URAYvMwDPebzXooRLA8sup0P0wTYu5iXMD5ehv3fMbjK8zM3ma2TLFxASzwSnG13SMk-U_Lg5o_jFsqVRpt6GEcI13720bjmZ7AvQMZ5-_zIo_aAcoEyJ3Br_sicV7EylH_Q0OTQ1A65uIdqDaFZbZrF9vmLz-C"/>
+<span class="absolute bottom-1 right-1 bg-inverse-surface/80 backdrop-blur-xs text-inverse-on-surface font-label-sm text-label-sm px-1.5 py-0.5 rounded-md">
+            SKU-FZ01
+          </span>
+</div>
+<div class="flex-1 min-w-0 flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between gap-1">
+<h2 class="font-title-lg text-title-lg text-on-surface truncate leading-snug">Cireng Frozen Pack</h2>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Tersedia
+              </span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span>Cireng Frozen</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-tertiary font-bold">Stok: 200 pack</span>
+</p>
+</div>
+<div class="mt-2 pt-2 bg-surface-container-low/60 rounded-xl px-2.5 py-1.5 flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Jual / Pcs</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">Rp 25.000</span>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">HPP: Rp 14.000</span>
+<span class="inline-flex items-center font-label-sm text-label-sm text-tertiary font-bold bg-tertiary-fixed/60 px-1.5 py-0.5 rounded">
+                Margin +44%
+              </span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-xs pt-space-xs flex items-center justify-between border-t border-surface-container-high/40">
+<div class="flex items-center gap-1">
+<button class="btn-adjust-stock h-9 px-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-1 transition-colors" data-name="Cireng Frozen Pack" data-stock="200">
+<span class="material-symbols-outlined text-[16px] text-primary">inventory</span>
+<span>Ubah Stok</span>
+</button>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-9 h-9 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors" title="Edit Produk">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="w-9 h-9 rounded-lg bg-error-container/40 hover:bg-error-container text-error flex items-center justify-center transition-colors" title="Hapus Produk">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Stat & Stock Valuation Bar -->
+<div class="px-space-md py-space-sm mb-4">
+<div class="bg-surface-container-low rounded-2xl p-space-md shadow-sm">
+<div class="flex items-center justify-between mb-space-xs">
+<div class="flex items-center gap-2">
+<span class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+</span>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Total Nilai HPP Etalase</div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-extrabold">Rp 6.130.000</div>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Potensi Omzet</span>
+<span class="font-label-lg text-label-lg text-tertiary font-bold">Rp 10.920.000</span>
+</div>
+</div>
+<!-- Attention Toast Card -->
+<div class="mt-space-xs bg-secondary-fixed/40 rounded-xl p-2.5 flex items-center justify-between">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0">warning</span>
+<span class="font-body-sm text-body-sm text-on-secondary-fixed-variant truncate">
+<strong>1 Produk</strong> mencapai batas minimum stok (Cireng Keju)
+          </span>
+</div>
+<button class="shrink-0 px-2.5 py-1 rounded-lg bg-secondary text-on-secondary font-label-sm text-label-sm hover:opacity-90">
+          PO Stok
+        </button>
+</div>
+</div>
+</div>
+<!-- Interactive Quick Modal: Stock Stepper & Quick Adjustment -->
+<div class="fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-sm hidden flex items-end justify-center transition-opacity" id="stock-modal">
+<div class="w-full max-w-lg bg-surface-container-lowest rounded-t-3xl p-space-md shadow-2xl transition-transform animate-in slide-in-from-bottom-6">
+<div class="w-12 h-1.5 bg-surface-container-highest rounded-full mx-auto mb-space-sm"></div>
+<div class="flex items-center justify-between mb-space-xs">
+<div>
+<span class="font-label-sm text-label-sm text-primary font-bold">Penyesuaian Cepat</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface" id="modal-product-name">Ubah Stok Produk</h3>
+</div>
+<button class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant" id="modal-close-btn">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="my-space-md p-space-sm bg-surface-container-low rounded-2xl flex items-center justify-between">
+<button class="w-12 h-12 rounded-xl bg-surface-container-lowest text-on-surface shadow-sm font-num-keypad text-num-keypad flex items-center justify-center active:scale-95 transition-transform" id="btn-decrement">
+          -
+        </button>
+<div class="text-center">
+<span class="font-display-lg-mobile text-display-lg-mobile text-on-surface font-extrabold" id="modal-stock-count">120</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Satuan Pack</span>
+</div>
+<button class="w-12 h-12 rounded-xl bg-surface-container-lowest text-on-surface shadow-sm font-num-keypad text-num-keypad flex items-center justify-center active:scale-95 transition-transform" id="btn-increment">
+          +
+        </button>
+</div>
+<div class="grid grid-cols-3 gap-2 mb-space-md">
+<button class="quick-add-btn py-2 rounded-xl bg-surface-container hover:bg-surface-container-high font-label-md text-label-md text-on-surface" data-add="10">+10 Pack</button>
+<button class="quick-add-btn py-2 rounded-xl bg-surface-container hover:bg-surface-container-high font-label-md text-label-md text-on-surface" data-add="25">+25 Pack</button>
+<button class="quick-add-btn py-2 rounded-xl bg-surface-container hover:bg-surface-container-high font-label-md text-label-md text-on-surface" data-add="50">+50 Pack</button>
+</div>
+<button class="w-full h-12 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg shadow-md hover:bg-primary-container transition-colors" id="modal-save-btn">
+        Simpan Perubahan Stok
+      </button>
+</div>
+</div>
+<script>
+    // Filtering logic
+    const searchInput = document.getElementById('product-search-input');
+    const searchClear = document.getElementById('search-clear-btn');
+    const filterPills = document.querySelectorAll('.cat-pill');
+    const productCards = document.querySelectorAll('.product-card');
+
+    let currentFilter = 'all';
+
+    function applyFilter() {
+      const query = (searchInput.value || '').toLowerCase().trim();
+      if (query.length > 0) {
+        searchClear.classList.remove('hidden');
+      } else {
+        searchClear.classList.add('hidden');
+      }
+
+      productCards.forEach(card => {
+        const title = card.getAttribute('data-title') || '';
+        const cat = card.getAttribute('data-category') || '';
+        const matchesCategory = (currentFilter === 'all' || cat === currentFilter);
+        const matchesSearch = title.includes(query);
+
+        if (matchesCategory && matchesSearch) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    searchInput?.addEventListener('input', applyFilter);
+    searchClear?.addEventListener('click', () => {
+      searchInput.value = '';
+      applyFilter();
+    });
+
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        filterPills.forEach(p => {
+          p.classList.remove('bg-primary', 'text-on-primary', 'active-pill');
+          p.classList.add('bg-surface-container-lowest', 'text-on-surface');
+        });
+        pill.classList.remove('bg-surface-container-lowest', 'text-on-surface');
+        pill.classList.add('bg-primary', 'text-on-primary', 'active-pill');
+        currentFilter = pill.getAttribute('data-category') || 'all';
+        applyFilter();
+      });
+    });
+
+    // Stock Stepper Modal Logic
+    const stockModal = document.getElementById('stock-modal');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+    const modalProductName = document.getElementById('modal-product-name');
+    const modalStockCount = document.getElementById('modal-stock-count');
+    const btnDecrement = document.getElementById('btn-decrement');
+    const btnIncrement = document.getElementById('btn-increment');
+    const modalSaveBtn = document.getElementById('modal-save-btn');
+    const quickAddBtns = document.querySelectorAll('.quick-add-btn');
+
+    let currentStockVal = 0;
+    let targetCardStockElem = null;
+
+    document.querySelectorAll('.btn-adjust-stock').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const pName = btn.getAttribute('data-name');
+        currentStockVal = parseInt(btn.getAttribute('data-stock') || '0', 10);
+        modalProductName.textContent = pName;
+        modalStockCount.textContent = currentStockVal;
+        stockModal.classList.remove('hidden');
+      });
+    });
+
+    modalCloseBtn?.addEventListener('click', () => {
+      stockModal.classList.add('hidden');
+    });
+
+    stockModal?.addEventListener('click', (e) => {
+      if (e.target === stockModal) {
+        stockModal.classList.add('hidden');
+      }
+    });
+
+    btnDecrement?.addEventListener('click', () => {
+      if (currentStockVal > 0) {
+        currentStockVal--;
+        modalStockCount.textContent = currentStockVal;
+      }
+    });
+
+    btnIncrement?.addEventListener('click', () => {
+      currentStockVal++;
+      modalStockCount.textContent = currentStockVal;
+    });
+
+    quickAddBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const addAmount = parseInt(btn.getAttribute('data-add') || '0', 10);
+        currentStockVal += addAmount;
+        modalStockCount.textContent = currentStockVal;
+      });
+    });
+
+    modalSaveBtn?.addEventListener('click', () => {
+      stockModal.classList.add('hidden');
+    });
+  </script>
+</div></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-1px_12px_rgba(0,0,0,0.06)]" data-active-classes="text-primary font-bold"><div class="flex justify-between items-center h-16 px-space-xs"><a class="flex-1 flex flex-col items-center justify-center h-full text-on-surface-variant hover:text-on-surface transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[22px]">dashboard</span><span class="font-label-sm text-label-sm mt-0.5">Ikhtisar</span></a><a class="flex-1 flex flex-col items-center justify-center h-full text-on-surface-variant hover:text-on-surface transition-colors" data-path="kasir" href="#"><span class="material-symbols-outlined text-[22px]">point_of_sale</span><span class="font-label-sm text-label-sm mt-0.5">Kasir</span></a><a aria-current="page" class="flex-1 flex flex-col items-center justify-center h-full transition-colors text-primary font-bold" data-path="produk" href="#"><span class="material-symbols-outlined text-[22px]">inventory_2</span><span class="font-label-sm text-label-sm mt-0.5">Produk</span></a><a class="flex-1 flex flex-col items-center justify-center h-full text-on-surface-variant hover:text-on-surface transition-colors" data-path="riwayat" href="#"><span class="material-symbols-outlined text-[22px]">receipt_long</span><span class="font-label-sm text-label-sm mt-0.5">Riwayat</span></a><a class="flex-1 flex flex-col items-center justify-center h-full text-on-surface-variant hover:text-on-surface transition-colors" data-path="analisis" href="#"><span class="material-symbols-outlined text-[22px]">monitoring</span><span class="font-label-sm text-label-sm mt-0.5">Analisis</span></a></div></nav><div class="fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-sm hidden opacity-0 transition-opacity duration-200" id="profile-drawer-backdrop"></div><aside class="fixed top-0 left-0 bottom-0 z-50 w-72 max-w-[80vw] bg-surface-container-lowest shadow-2xl flex flex-col -translate-x-full transition-transform duration-300 ease-out pt-safe pb-safe" id="side-drawer"><div class="p-space-md flex items-center justify-between"><div class="flex items-center gap-space-xs"><img alt="Logo Cireng Primadona" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUy7CSo5Fz2pqYlRfvNIKhS6nbvQtMooEtQ_3W1c5HwWrUhOBpNnPMa8z8DhBw-bR6zO4fAzi7la6hhVLC1U-SRmasyhETyiRfbXfNBOQ5pKGaGrk5ya5X_WcZhKU15rdUgkZFHLUMr_msyUOvBOAPJGgj72wtbLIN49oLEh6JgBKHKkeiVCYdYokBhifwaua64-8q2lSiJBbu37pIvFBmR4WRcuWLxfEJAuTBGtJ0"/><span class="font-title-lg text-title-lg text-on-surface">Navigasi POS</span></div><button class="w-11 h-11 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container" id="btn-close-drawer"><span class="material-symbols-outlined text-[22px]">close</span></button></div><div class="flex-1 overflow-y-auto px-space-xs py-space-xs space-y-1"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl text-on-surface hover:bg-surface-container transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[22px] text-primary">dashboard</span><span class="font-title-md text-title-md">Dashboard (Ikhtisar)</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl text-on-surface hover:bg-surface-container transition-colors" data-path="kasir" href="#"><span class="material-symbols-outlined text-[22px] text-primary">point_of_sale</span><span class="font-title-md text-title-md">Kasir POS</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl text-on-surface hover:bg-surface-container transition-colors" data-path="produk" href="#"><span class="material-symbols-outlined text-[22px] text-primary">inventory_2</span><span class="font-title-md text-title-md">Katalog &amp; Stok</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl text-on-surface hover:bg-surface-container transition-colors" data-path="riwayat" href="#"><span class="material-symbols-outlined text-[22px] text-primary">receipt_long</span><span class="font-title-md text-title-md">Riwayat Penjualan</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl text-on-surface hover:bg-surface-container transition-colors" data-path="analisis" href="#"><span class="material-symbols-outlined text-[22px] text-primary">monitoring</span><span class="font-title-md text-title-md">Analisis &amp; Insight</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl text-on-surface hover:bg-surface-container transition-colors" data-path="pengaturan" href="#"><span class="material-symbols-outlined text-[22px] text-primary">settings</span><span class="font-title-md text-title-md">Pengaturan Toko</span></a></div><div class="p-space-md bg-surface-container-low rounded-t-2xl"><div class="flex items-center gap-space-sm mb-space-sm"><img alt="Profile" class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE1NohZ4aFC9U_vTJ-kmECsFgRBZPJY1cValP3E3ST238rCQL_WYS6qulSDHlFYI2qEwKZPGtlzZgCD5fGMgIJrN2XAjbr6FVY4VHDaMELB38kEd_mOjRwA69rayL0YeBMELzMp_p1yZ9anN_ykiSY5gd40IwDg5k43mEJw_50e6IDK-P_1SlfckoyL1disp9Q0DzVS3HIA67DQCcaw2m8sWZDlofRoZHrorQO4n_R"/><div class="min-w-0"><div class="font-title-md text-title-md text-on-surface truncate">Dewi Sartika</div><div class="font-label-sm text-label-sm text-on-surface-variant truncate">Kasir Shift Pagi</div></div></div><button class="w-full h-11 rounded-xl bg-error-container text-on-error-container font-label-lg text-label-lg flex items-center justify-center gap-space-xs hover:bg-error hover:text-on-error transition-colors"><span class="material-symbols-outlined text-[20px]">logout</span>Keluar Sesi</button></div></aside><div class="fixed top-20 right-4 z-50 w-72 bg-surface-container-lowest rounded-2xl shadow-[0_16px_36px_-6px_rgba(30,41,59,0.16)] p-space-md hidden transition-all" id="profile-modal"><div class="flex items-center gap-space-sm mb-space-md"><img alt="Profile" class="w-12 h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE1NohZ4aFC9U_vTJ-kmECsFgRBZPJY1cValP3E3ST238rCQL_WYS6qulSDHlFYI2qEwKZPGtlzZgCD5fGMgIJrN2XAjbr6FVY4VHDaMELB38kEd_mOjRwA69rayL0YeBMELzMp_p1yZ9anN_ykiSY5gd40IwDg5k43mEJw_50e6IDK-P_1SlfckoyL1disp9Q0DzVS3HIA67DQCcaw2m8sWZDlofRoZHrorQO4n_R"/><div class="min-w-0"><div class="font-title-lg text-title-lg text-on-surface leading-snug truncate">Dewi Sartika</div><div class="font-label-sm text-label-sm text-tertiary font-bold truncate">Kasir Shift Pagi</div><div class="font-body-sm text-body-sm text-on-surface-variant truncate">ID: KASIR-004</div></div></div><div class="space-y-1 mb-space-md"><a class="flex items-center gap-space-xs py-2 px-3 rounded-lg text-on-surface hover:bg-surface-container font-label-md text-label-md transition-colors" data-path="pengaturan" href="#"><span class="material-symbols-outlined text-[18px]">manage_accounts</span>Kelola Akun</a><div class="flex items-center justify-between py-2 px-3 text-on-surface-variant font-label-md text-label-md"><span>Status Kas</span><span class="text-tertiary font-bold">Aktif Terbuka</span></div></div><button class="w-full h-11 rounded-xl bg-error-container text-on-error-container hover:bg-error hover:text-on-error font-label-lg text-label-lg flex items-center justify-center gap-space-xs transition-colors"><span class="material-symbols-outlined text-[18px]">logout</span>Logout</button></div><script>const openBtn = document.getElementById('btn-open-drawer'); const closeBtn = document.getElementById('btn-close-drawer'); const drawer = document.getElementById('side-drawer'); const backdrop = document.getElementById('profile-drawer-backdrop'); const profileBtn = document.getElementById('btn-profile'); const profileModal = document.getElementById('profile-modal'); function toggleDrawer(show) { if (show) { backdrop.classList.remove('hidden'); requestAnimationFrame(() => backdrop.classList.remove('opacity-0')); drawer.classList.remove('-translate-x-full'); } else { backdrop.classList.add('opacity-0'); drawer.classList.add('-translate-x-full'); setTimeout(() => backdrop.classList.add('hidden'), 200); } } function toggleProfileModal() { profileModal.classList.toggle('hidden'); } openBtn?.addEventListener('click', () => toggleDrawer(true)); closeBtn?.addEventListener('click', () => toggleDrawer(false)); backdrop?.addEventListener('click', () => { toggleDrawer(false); profileModal.classList.add('hidden'); }); profileBtn?.addEventListener('click', (e) => { e.stopPropagation(); toggleProfileModal(); }); document.addEventListener('click', (e) => { if (!profileModal.contains(e.target) && e.target !== profileBtn) { profileModal.classList.add('hidden'); } });</script></body></html>
