@@ -1,0 +1,737 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated Google user account bound to a businessId with RBAC role and active/inactive status.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Authentication UID of the signed-in Google account."
+        },
+        "businessId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique UMKM tenant identifier linking Owners and invited Employees."
+        },
+        "nama": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 200000
+        },
+        "role": {
+          "type": "string",
+          "enum": ["OWNER", "EMPLOYEE"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ACTIVE", "INACTIVE"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "businessId", "nama", "email", "role", "status", "createdAt", "updatedAt"]
+    },
+    "OutletLookup": {
+      "title": "OutletLookup",
+      "description": "Privacy-preserving O(1) lookup mapping SHA-256 hex digest of an active Owner Gmail to its UMKM businessId and storeName (zero email PII).",
+      "type": "object",
+      "properties": {
+        "emailHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "businessId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "storeName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ACTIVE", "INACTIVE"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["emailHash", "businessId", "ownerId", "storeName", "status", "createdAt", "updatedAt"]
+    },
+    "EmployeeAccess": {
+      "title": "EmployeeAccess",
+      "description": "O(1) non-listable lookup document mapping lowercase employee Gmail to its invited UMKM businessId.",
+      "type": "object",
+      "properties": {
+        "emailKey": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "businessId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["EMPLOYEE"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ACTIVE", "INACTIVE"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["emailKey", "businessId", "ownerId", "role", "status", "createdAt", "updatedAt"]
+    },
+    "OwnerInvite": {
+      "title": "OwnerInvite",
+      "description": "Owner and co-owner access directory keyed by lowercase Gmail inside /stores/{businessId}/owners.",
+      "type": "object",
+      "properties": {
+        "emailKey": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "businessId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "nama": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["OWNER"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ACTIVE", "INACTIVE"]
+        },
+        "isPrimary": {
+          "type": "boolean"
+        },
+        "linkedUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 200000
+        },
+        "lastLoginAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["emailKey", "businessId", "ownerId", "nama", "email", "role", "status", "createdAt", "updatedAt"]
+    },
+    "EmployeeInvite": {
+      "title": "EmployeeInvite",
+      "description": "Owner-registered employee invitation and access status record keyed by lowercase Gmail inside /stores/{businessId}/employees.",
+      "type": "object",
+      "properties": {
+        "emailKey": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "businessId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "nama": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["EMPLOYEE"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ACTIVE", "INACTIVE"]
+        },
+        "shiftName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "shiftHours": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "linkedUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 200000
+        },
+        "lastLoginAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["emailKey", "businessId", "ownerId", "nama", "email", "role", "status", "createdAt", "updatedAt"]
+    },
+    "StoreConfig": {
+      "title": "StoreConfig",
+      "description": "Per-UMKM store identity, shift schedule, logo, and sales target configuration.",
+      "type": "object",
+      "properties": {
+        "storeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "storeName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "branchName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "logoUrl": {
+          "type": "string",
+          "maxLength": 350000
+        },
+        "shiftName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "shiftHours": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "dailyTarget": {
+          "type": "number"
+        },
+        "monthlyTarget": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "storeId",
+        "ownerId",
+        "storeName",
+        "branchName",
+        "shiftName",
+        "shiftHours",
+        "dailyTarget",
+        "monthlyTarget",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GoogleSheetsIntegration": {
+      "title": "GoogleSheetsIntegration",
+      "description": "Owner-only Google Sheets integration metadata for per-UMKM automatic sales & product sync. Strictly unreadable and unwritable by employees.",
+      "type": "object",
+      "properties": {
+        "storeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sheetsSpreadsheetId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "sheetsSpreadsheetUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "sheetsSpreadsheetName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "sheetsAutoSync": {
+          "type": "boolean"
+        },
+        "sheetsOwnerEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "sheetsLastSyncAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "sheetsFormatVersion": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["storeId", "ownerId", "sheetsAutoSync", "createdAt", "updatedAt"]
+    },
+    "ProductItem": {
+      "title": "ProductItem",
+      "description": "Tenant-isolated catalog product item with pricing, HPP, stock, and low-stock threshold.",
+      "type": "object",
+      "properties": {
+        "storeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "shortDesc": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "category": {
+          "type": "string",
+          "enum": ["goreng", "isi", "frozen", "saus", "makanan", "minuman", "snack", "paket", "jasa", "umum"]
+        },
+        "categoryLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "badgeText": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "badgeVariant": {
+          "type": "string",
+          "enum": ["primary", "secondary", "tertiary", "inverse", "neutral"]
+        },
+        "price": {
+          "type": "number"
+        },
+        "hpp": {
+          "type": "number"
+        },
+        "stock": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "minStock": {
+          "type": "number"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 350000
+        },
+        "featuredInPos": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "storeId",
+        "ownerId",
+        "sku",
+        "name",
+        "category",
+        "categoryLabel",
+        "price",
+        "hpp",
+        "stock",
+        "unit",
+        "minStock",
+        "imageUrl",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CashierStaff": {
+      "title": "CashierStaff",
+      "description": "Cashier shift operator profile managed by the store owner.",
+      "type": "object",
+      "properties": {
+        "storeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["kasir", "owner"]
+        },
+        "roleTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "shift": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 350000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["storeId", "ownerId", "name", "email", "role", "roleTitle", "shift", "avatarUrl", "createdAt", "updatedAt"]
+    },
+    "PosTransaction": {
+      "title": "PosTransaction",
+      "description": "Per-UMKM POS sales ledger shared across active OWNER and EMPLOYEE of that businessId, with Owner-only Google Sheets sync metadata.",
+      "type": "object",
+      "properties": {
+        "storeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdByEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "timestamp": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "displayTime": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "displayDate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "cashierName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "method": {
+          "type": "string",
+          "enum": ["cash", "qris"]
+        },
+        "methodLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "referenceCode": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "items": {
+          "type": "array"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "tax": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "cashTendered": {
+          "type": "number"
+        },
+        "changeAmount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Sukses", "Selesai"]
+        },
+        "channel": {
+          "type": "string",
+          "enum": ["Kasir", "Takeaway", "GoFood"]
+        },
+        "relativeTimeLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "sheetsSynced": {
+          "type": "boolean"
+        },
+        "sheetsSyncedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "sheetsSpreadsheetId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "storeId",
+        "ownerId",
+        "code",
+        "timestamp",
+        "displayTime",
+        "displayDate",
+        "cashierName",
+        "method",
+        "methodLabel",
+        "items",
+        "subtotal",
+        "tax",
+        "total",
+        "status",
+        "channel",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "User accounts with server-enforced businessId, RBAC role (OWNER | EMPLOYEE), and active/inactive status."
+    },
+    "/outlet_lookup/{emailHash}": {
+      "schema": { "$ref": "#/entities/OutletLookup" },
+      "description": "O(1) non-listable, PII-free SHA-256 owner email hash index resolving outlet Gmail to businessId."
+    },
+    "/employee_access/{emailKey}": {
+      "schema": { "$ref": "#/entities/EmployeeAccess" },
+      "description": "O(1) non-listable invite index routing signed-in employees to their assigned UMKM businessId."
+    },
+    "/stores/{storeId}/owners/{emailKey}": {
+      "schema": { "$ref": "#/entities/OwnerInvite" },
+      "description": "Outlet Owner and co-owner access directory keyed by lowercase Gmail."
+    },
+    "/stores/{storeId}/employees/{emailKey}": {
+      "schema": { "$ref": "#/entities/EmployeeInvite" },
+      "description": "Owner-managed employee invitation & access directory keyed by lowercase Gmail."
+    },
+    "/stores/{storeId}/store/{docId}": {
+      "schema": { "$ref": "#/entities/StoreConfig" },
+      "description": "Per-UMKM store settings managed by OWNER."
+    },
+    "/stores/{storeId}/integrations/{integrationId}": {
+      "schema": { "$ref": "#/entities/GoogleSheetsIntegration" },
+      "description": "Owner-only Google Sheets integration config (strictly inaccessible to EMPLOYEE accounts)."
+    },
+    "/stores/{storeId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/ProductItem" },
+      "description": "Per-UMKM product catalog."
+    },
+    "/stores/{storeId}/cashiers/{cashierId}": {
+      "schema": { "$ref": "#/entities/CashierStaff" },
+      "description": "Per-UMKM cashier shift profiles managed by OWNER."
+    },
+    "/stores/{storeId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/PosTransaction" },
+      "description": "Immutable per-UMKM POS sales ledger shared across active OWNER and EMPLOYEE of that businessId."
+    }
+  }
+}

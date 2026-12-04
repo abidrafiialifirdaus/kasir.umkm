@@ -1,0 +1,6 @@
+{
+  "name": "Cireng Primadona POS",
+  "description": "Sistem Kasir Cloud POS & Analisis Penjualan UMKM untuk Cireng Primadona.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
